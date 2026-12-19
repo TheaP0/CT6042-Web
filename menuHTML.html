@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="utf-8">
+        <title>Main Menu</title>
+    </head>
+
+    <body>
+        <h1>This is the main menu</h1>
+        <h1 id="welcomeMessage">Fetching username</h1>
+        <button id="logoutButton" class="button-style">Logout</button>
+
+        <script>
+            document.getElementById("logoutButton").addEventListener("click", function() {
+                window.location.href = "php/logout.php";
+            });   
+        </script>
+
+        <script>
+            fetch('php/menuPHP.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        //<img src=x onerror="alert(document.domain)">
+                        document.getElementById("welcomeMessage").innerHTML = "Welcome, " + data.username;
+
+                        //Extra bit of HTML is shown if the user is an admin (checked in the php). Normal users will not see this
+                        if (data.is_admin == 1) {
+                            const adminLink = document.createElement("a");
+
+                            adminLink.href = "adminHTML.html";
+                            adminLink.textContent = "Go to Admin Dashboard";
+
+                            document.body.appendChild(adminLink);
+                        }
+
+                    } else {
+                        window.location.href = "loginHTML.html";
+                    }
+                })
+
+                .catch(error => {
+                console.error("Error:", error);
+
+                });
+            
+        </script>
+    </body>

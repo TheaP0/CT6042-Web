@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Administrator Dashboard</h1>
+
+    <h2>Registered Users</h2>
+
+    <ul id="userList">
+        <li>Loading users...</li>
+    </ul>
+
+    <button id="logoutButton">Logout</button>
+
+    <script>
+        document.getElementById("logoutButton")
+            .addEventListener("click", function() {
+                window.location.href = "php/logout.php";
+            });
+
+        fetch('php/usersPHP.php')
+            .then(response => response.json())
+            .then(data => {
+                //Collecting user data from the php file    
+                if (data.success) {
+                    const userList = document.getElementById("userList");
+
+                    //TextContext for untrusted data to avoid XSS attacks
+                    userList.textContent = "";
+                    data.users.forEach(user => {
+                        const listItem = document.createElement("li");
+                        //TextContext also ensures only displayed as text, and not HTML
+                        listItem.textContent = user.username;
+                        userList.appendChild(listItem);
+                    });
+
+                } else {
+                    window.location.href = "loginHTML.html";
+                }
+
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+    </script>
+
+</body>
+</html>
